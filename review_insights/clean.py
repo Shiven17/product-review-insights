@@ -74,7 +74,10 @@ def load_products(path: Path) -> pd.DataFrame:
     return out.drop_duplicates("parent_asin")
 
 
-def keep_popular(reviews: pd.DataFrame, min_reviews: int) -> pd.DataFrame:
-    """Focus on products with enough reviews for their trends to mean something."""
+def keep_popular(reviews: pd.DataFrame, min_reviews: int, max_products: int | None = None) -> pd.DataFrame:
+    """Focus on products with enough reviews for their trends to mean something, most reviewed first."""
     counts = reviews["parent_asin"].value_counts()
-    return reviews[reviews["parent_asin"].isin(counts[counts >= min_reviews].index)].reset_index(drop=True)
+    keep = counts[counts >= min_reviews]
+    if max_products:
+        keep = keep.head(max_products)
+    return reviews[reviews["parent_asin"].isin(keep.index)].reset_index(drop=True)

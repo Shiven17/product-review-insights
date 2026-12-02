@@ -25,17 +25,17 @@ pip install -r requirements.txt
 python -m pytest -q
 
 python -m review_insights download --category Appliances --limit 60000   # about a minute
-python -m review_insights build --min-reviews 50
+python -m review_insights build --min-reviews 50 --max-products 20
 python -m review_insights report                                          # SQL scorecard
 
-export ANTHROPIC_API_KEY=sk-ant-...                                      # Windows: set ANTHROPIC_API_KEY=...
+export GEMINI_API_KEY=...       # free tier from Google AI Studio, or ANTHROPIC_API_KEY, or LLM_PROVIDER=ollama
 python -m review_insights extract --version v2 --per-product 40
 python -m review_insights export                                          # CSVs for Tableau
 ```
 
 Then follow [TABLEAU.md](TABLEAU.md) to build and publish the dashboard.
 
-Extraction cost scales with `--per-product` times the number of products. Start small (`--per-product 10`) to check the output, then raise it. Results are cached per prompt version, so rerunning never pays twice for the same review.
+Extraction runs on Gemini's free tier, Claude, or a local Ollama model. The number of model calls is about products × per product ÷ 8, so 20 products × 24 reviews is 60 calls per prompt version, well inside the free tier's daily limit. Start small (`--per-product 10`) to check the output, then raise it. Results are cached per prompt version, so rerunning never pays twice for the same review.
 
 ## Iterating on the prompt
 
@@ -55,7 +55,7 @@ To try a new idea, copy v2 to `extract_v3.md`, change it, extract with `--versio
 - **Grounding:** every theme the model returns must quote the review. If the quote is not in the text, the item is dropped and counted (`ungrounded_dropped`).
 - **Fixed taxonomy:** themes outside the list become `other` instead of inventing new categories.
 - **Resumable:** failed batches are retried on the next run; finished reviews are skipped.
-- **Tests:** 19 tests cover cleaning rules, every SQL query, extraction, grounding, labeling, scoring and the full pipeline (on small synthetic fixtures in `tests/fixtures`, not real data).
+- **Tests:** 23 tests cover cleaning rules, every SQL query, extraction, grounding, labeling, scoring and the full pipeline (on small synthetic fixtures in `tests/fixtures`, not real data).
 
 ## Data
 

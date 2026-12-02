@@ -24,17 +24,11 @@ from .clean import clean_reviews, keep_popular, load_products, load_reviews
 from .download import download_meta, download_reviews, parent_asins
 from .evaluate import compare, label_interactively
 from .export import export_all
-from .extract import DEFAULT_MODEL, AnthropicLLM, run_extraction
+from .extract import run_extraction
+from .providers import make_llm
 
 DATA = Path("data")
 RAW_REVIEWS, RAW_META, DB_PATH, LABELS = DATA / "reviews.jsonl", DATA / "meta.jsonl", DATA / "reviews.db", DATA / "labels.csv"
-
-
-def make_llm(model: str):
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if not key:
-        sys.exit("ANTHROPIC_API_KEY is not set")
-    return AnthropicLLM(key, model)
 
 
 def main(argv=None, llm=None) -> int:
@@ -45,12 +39,14 @@ def main(argv=None, llm=None) -> int:
     d.add_argument("--limit", type=int, default=60000)
     b = sub.add_parser("build", help="clean the raw data and load SQLite")
     b.add_argument("--min-reviews", type=int, default=50)
+    b.add_argument("--max-products", type=int, default=20, help="keep only the most reviewed products")
     b.add_argument("--reviews", type=Path, default=RAW_REVIEWS)
     b.add_argument("--meta", type=Path, default=RAW_META)
     e = sub.add_parser("extract", help="extract themes with the LLM")
     e.add_argument("--version", default="v2")
     e.add_argument("--per-product", type=int, default=40)
-    e.add_argument("--model", default=os.environ.get("REVIEW_MODEL", DEFAULT_MODEL))
+    e.add_argument("--provider", default=os.environ.get("LLM_PROVIDER"), help="anthropic, gemini or ollama")
+    e.add_argument("--model", default=os.environ.get("LLM_MODEL"))
     l = sub.add_parser("label", help="hand label a random sample for prompt evaluation")
     l.add_argument("--n", type=int, default=40)
     v = sub.add_parser("eval", help="score prompt versions against your labels")
@@ -71,12 +67,18 @@ def main(argv=None, llm=None) -> int:
     conn = db.connect(DB_PATH)
     if args.cmd == "build":
         reviews, report = clean_reviews(load_reviews(args.reviews))
-        reviews = keep_popular(reviews, args.min_reviews)
+        reviews = keep_popular(reviews, args.min_reviews, args.max_products)
         stats = db.load_tables(conn, reviews, load_products(args.meta))
         print("Cleaning:", json.dumps(report))
         print("Loaded:", json.dumps(stats))
     elif args.cmd == "extract":
-        stats = run_extraction(conn, llm or make_llm(args.model), args.version, args.per_product)
+        if llm is None:
+            try:
+                llm = make_llm(args.provider, args.model)
+            except (RuntimeError, KeyError, ValueError) as exc:
+                sys.exit(f"Model setup failed: {exc}")
+        stats = run_extraction(conn, llm, args.version, args.per_product)
+        stats["model"] = getattr(llm, "model", "test")
         print("Extraction:", json.dumps(stats))
     elif args.cmd == "label":
         print(f"Labeled {label_interactively(conn, LABELS, args.n)} new reviews into {LABELS}")

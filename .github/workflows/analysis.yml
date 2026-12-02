@@ -10,7 +10,7 @@ on:
         default: "60000"
       per_product:
         description: "Reviews per product sent to the LLM, per prompt version"
-        default: "25"
+        default: "24"
   push:
     branches: [main]
     paths: ["run/analysis.trigger"]
@@ -24,8 +24,10 @@ jobs:
     timeout-minutes: 60
     env:
       LIMIT: ${{ github.event.inputs.limit || '60000' }}
-      PER_PRODUCT: ${{ github.event.inputs.per_product || '25' }}
+      PER_PRODUCT: ${{ github.event.inputs.per_product || '24' }}
+      # Add either secret. GEMINI_API_KEY works on Google's free tier.
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,9 +39,9 @@ jobs:
         run: |
           mkdir -p results
           python -m review_insights download --category Appliances --limit "$LIMIT" | tee results/download.txt
-          python -m review_insights build --min-reviews 50 | tee results/build.txt
+          python -m review_insights build --min-reviews 50 --max-products 20 | tee results/build.txt
       - name: Extract themes with both prompt versions
-        if: env.ANTHROPIC_API_KEY != ''
+        if: env.ANTHROPIC_API_KEY != '' || env.GEMINI_API_KEY != ''
         run: |
           python -m review_insights extract --version v1 --per-product "$PER_PRODUCT" | tee results/extract_v1.txt
           python -m review_insights extract --version v2 --per-product "$PER_PRODUCT" | tee results/extract_v2.txt
