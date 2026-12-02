@@ -2,6 +2,8 @@
 
 What do appliance buyers complain about, and what do they wish their products did? This project takes real Amazon reviews, cleans them, analyzes them in SQL, uses an LLM to pull out complaint, feature request and praise themes (checking every one against the review text), and charts the results in a Tableau dashboard.
 
+**Live dashboard:** [Appliance Review Insights on Tableau Public](https://public.tableau.com/app/profile/shiven.pasari/viz/ApplianceReviewInsights/ApplianceReviewInsights). Click a product in the scorecard to filter every other chart.
+
 ```
 Amazon Reviews 2023 (Appliances)
    │  stream a sample, no multi GB download          download.py
