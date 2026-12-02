@@ -1,0 +1,43 @@
+parent_asin                                                                                                                                                                                            product_title                  brand  reviews  avg_rating  pct_negative  pct_verified
+ B01N0TQ0OH                                                                                                                    Geesta 12-Pack Premium Activated Charcoal Water Filter Disk for All Mr. Coffee Models                 Geesta      592        4.64           5.6          99.0
+ B07RNJY499             iPartPlusMore Reusable Coffee Filters Compatible with 1.0 and 2.0 Keurig Single Cup Coffee Maker - BPA-Free Stainless Steel Refillable K Cup Coffee Filter with Fine Mesh Screen (Pack of 4)         iPartsPlusMore      373        4.24          13.9          98.1
+ B0B3DB5HTC                                                                                                         12 Pack Keurig Filter Replacement by K&J - Compatible with Keurig Coffee Machine (2.0 and older)                    K&J      338        4.87           1.8          98.8
+ B08YBGCNHP                                                                  SAMSUNG Genuine Filters for Refrigerator Water and Ice, Carbon Block Filtration for Clean, Clear Drinking Water, DA29-00020B-3P, 3 Pack                SAMSUNG      243        4.46           8.2          99.2
+ B000AST3AK                                                      GE MWF Refrigerator Water Filter | Certified to Reduce Lead, Sulfur, and 50+ Other Impurities | Replace Every 6 Months for Best Results | Pack of 1                     GE      231        4.47           6.9          97.0
+ B07WTXWC32                                          Linda's Essentials Silicone Stove Gap Covers (2 Pack), Heat Resistant Oven Gap Filler Seals Gaps Between Stovetop and Counter, Easy to Clean (25 Inches, White)     Linda's Essentials      230        4.50           8.3          98.3
+ B000DLB2FI                                                                                                                                                       Keurig My K-Cup Reusable Coffee Filter - Old Model                 Keurig      226        3.97          19.0          85.8
+ B00UXG4WR8                                                                                                               everydrop by Whirlpool Ice and Water Refrigerator Filter 1, EDR1RXD1, Single-Pack , Purple EveryDrop by Whirlpool      204        4.28          12.3          97.5
+ B07CP1KY9M                                                                                                           Everyday KWF-12 Charcoal Water Filters for Keurig Coffee Machines, 12 Count (Pack of 1), White               Everyday      202        4.49           7.4          98.0
+ B081KSD3BK                                                                KITCHEN BASICS 101 WB31M20 and WB31M19 Replacement Range Cooktop Porcelain Drip Pans for GE - Includes 2 6-Inch and 2 8-Inch Pans, 4 Pack     KITCHEN BASICS 101      176        4.35          11.9          99.4
+ B0BHNSLKNZ                                                                                                                                                              Cuisinart Replacement Water Filters, 2-Pack              Cuisinart      176        4.45           7.4          96.6
+ B07P3Y8JWY Disposable Paper Coffee Filters 600 count - Compatible with Keurig, K-Cup machines & other Single Serve Coffee Brewer Reusable K Cups - Use Your Own Coffee & Make Your Own Pods - Works with All Brands             SIMPLECUPS      161        4.30          11.2          97.5
+ B092LLM7H3                                                                                                                                         Reusable coffee pods for Coffee Makers (4 PACK Black and Purple)                Delibru      157        4.47           9.6          98.1
+ B0045LLC7K                                                                                                                      Frigidaire WF3CB Puresource3 Refrigerator Water Filter , White, 1 Count (Pack of 1)             Frigidaire      152        4.29          12.5          99.3
+ B0BHVB8BF4                                                                     SAMSUNG Genuine Filters for Refrigerator Water and Ice, Carbon Block Filtration for Clean, Clear Drinking Water, DA29-00003G, 2 Pack                SAMSUNG      146        4.09          18.5          99.3
+
+parent_asin      kind       theme  mentions  avg_rating_when_mentioned
+ B000AST3AK    praise performance         8                       4.50
+ B000AST3AK    praise ease_of_use         5                       4.00
+ B000AST3AK complaint performance         4                       2.25
+ B000AST3AK complaint price_value         4                       4.00
+ B000AST3AK    praise      design         1                       5.00
+ B000AST3AK    praise  durability         1                       5.00
+ B000AST3AK   request price_value         1                       4.00
+ B000DLB2FI    praise price_value         7                       4.43
+ B000DLB2FI complaint ease_of_use         4                       4.25
+ B000DLB2FI complaint performance         4                       1.25
+ B000DLB2FI complaint price_value         4                       3.00
+ B000DLB2FI    praise performance         4                       5.00
+ B000DLB2FI    praise ease_of_use         3                       3.67
+ B000DLB2FI complaint    cleaning         2                       2.00
+ B000DLB2FI    praise    cleaning         2                       5.00
+ B000DLB2FI complaint      design         1                       4.00
+ B000DLB2FI complaint  durability         1                       2.00
+ B000DLB2FI complaint      safety         1                       1.00
+ B000DLB2FI complaint size_weight         1                       1.00
+ B000DLB2FI   request      design         1                       1.00
+ B000DLB2FI   request ease_of_use         1                       5.00
+ B002JAKRAM    praise performance        11                       4.64
+ B002JAKRAM    praise ease_of_use         5                       4.80
+ B002JAKRAM    praise price_value         5                       5.00
+ B002JAKRAM complaint  durability         4                       2.00

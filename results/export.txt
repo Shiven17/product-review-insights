@@ -1,0 +1,1 @@
+Wrote: {"product_scorecard.csv": 20, "monthly_trend.csv": 1543, "themes.csv": 701, "reviews.csv": 4274}

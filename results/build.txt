@@ -1,0 +1,2 @@
+Cleaning: {"raw": 60000, "bad_rating": 0, "bad_timestamp": 0, "too_short": 5011, "duplicates": 154, "kept": 54835}
+Loaded: {"products": 20, "reviews": 4274, "products_without_metadata": 0}
