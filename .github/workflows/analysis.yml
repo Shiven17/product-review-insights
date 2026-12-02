@@ -1,0 +1,58 @@
+name: Run analysis
+
+# Runs the whole pipeline on GitHub's machines (which can reach the dataset) and commits the results back.
+# Start it from the Actions tab, or by changing run/analysis.trigger.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Reviews to sample"
+        default: "60000"
+      per_product:
+        description: "Reviews per product sent to the LLM, per prompt version"
+        default: "25"
+  push:
+    branches: [main]
+    paths: ["run/analysis.trigger"]
+
+permissions:
+  contents: write
+
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LIMIT: ${{ github.event.inputs.limit || '60000' }}
+      PER_PRODUCT: ${{ github.event.inputs.per_product || '25' }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download, clean and load
+        run: |
+          mkdir -p results
+          python -m review_insights download --category Appliances --limit "$LIMIT" | tee results/download.txt
+          python -m review_insights build --min-reviews 50 | tee results/build.txt
+      - name: Extract themes with both prompt versions
+        if: env.ANTHROPIC_API_KEY != ''
+        run: |
+          python -m review_insights extract --version v1 --per-product "$PER_PRODUCT" | tee results/extract_v1.txt
+          python -m review_insights extract --version v2 --per-product "$PER_PRODUCT" | tee results/extract_v2.txt
+      - name: Report and export
+        run: |
+          python -m review_insights report > results/report.txt
+          python -m review_insights export --version v2 | tee results/export.txt
+          mkdir -p results/tableau && cp tableau/*.csv results/tableau/
+          cp data/reviews.db results/reviews.db
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f results
+          git commit -m "Add analysis results from run ${{ github.run_number }}" || echo "nothing to commit"
+          git push
