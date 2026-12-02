@@ -14,10 +14,18 @@ def short_name(title: str, limit: int = 40) -> str:
     return title if len(title) <= limit else title[: limit - 1].rstrip() + "…"
 
 
+def unique_names(names: dict[str, str]) -> dict[str, str]:
+    """Two products can shorten to the same label; Tableau would merge them, so add the ID to repeats."""
+    counts: dict[str, int] = {}
+    for label in names.values():
+        counts[label] = counts.get(label, 0) + 1
+    return {asin: f"{label} ({asin})" if counts[label] > 1 else label for asin, label in names.items()}
+
+
 def export_all(conn: sqlite3.Connection, out_dir: Path, prompt_version: str = "v2") -> dict[str, int]:
     out_dir.mkdir(parents=True, exist_ok=True)
     products = pd.read_sql_query("SELECT * FROM products", conn)
-    names = {r.parent_asin: short_name(r.product_title) for r in products.itertuples()}
+    names = unique_names({r.parent_asin: short_name(r.product_title) for r in products.itertuples()})
 
     def named(df: pd.DataFrame) -> pd.DataFrame:
         df = df.copy()

@@ -32,3 +32,9 @@ def test_full_pipeline(tmp_path, monkeypatch, capsys):
     trend = pd.read_csv(out / "monthly_trend.csv")
     assert "Rolling 3 Month Rating" in trend.columns
     assert len(pd.read_csv(out / "reviews.csv")) == 9
+
+
+def test_duplicate_short_names_are_made_unique():
+    from review_insights.export import unique_names
+    out = unique_names({"A1": "Samsung Filter", "B2": "Samsung Filter", "C3": "Blender"})
+    assert out == {"A1": "Samsung Filter (A1)", "B2": "Samsung Filter (B2)", "C3": "Blender"}
