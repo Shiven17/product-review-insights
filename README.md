@@ -35,7 +35,7 @@ python -m review_insights export                                          # CSVs
 
 Then follow [TABLEAU.md](TABLEAU.md) to build and publish the dashboard.
 
-Extraction runs on Gemini's free tier, Claude, or a local Ollama model. The number of model calls is about products × per product ÷ 8, so 20 products × 24 reviews is 60 calls per prompt version, well inside the free tier's daily limit. Start small (`--per-product 10`) to check the output, then raise it. Results are cached per prompt version, so rerunning never pays twice for the same review.
+Extraction runs on Gemini's free tier, Claude, or a local Ollama model. The number of model calls is about products × per product ÷ 8, so 20 products × 24 reviews is about 60 calls per prompt version, small enough for the free tier. Start small (`--per-product 10`) to check the output, then raise it. Results are cached per prompt version, so rerunning never repeats work on the same review.
 
 ## Iterating on the prompt
 
